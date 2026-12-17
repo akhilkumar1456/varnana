@@ -2,6 +2,8 @@
 
 Multi-page web application for **Varnana Creative Agency** — on-demand Reel Makers, shoot packages, monthly creative retainers, WhatsApp booking flow, and a private studio admin workspace.
 
+**Live site:** https://varnana.pages.dev
+
 ## Structure
 
 - `index.html` — Landing page & filterable Reel Showcase (`Weddings`, `Birthdays`, `Brands`, `Creators`) with reel preview modal.

@@ -1,4 +1,4 @@
-/* Varnana Creative Agency — Shared Styles */
+/* Varnana Creative Agency — Shared Styles & Motion */
 
 .material-symbols-outlined,
 .material-symbols-rounded,
@@ -43,11 +43,11 @@
   color: #faf2f0;
 }
 
-/* Subtle editorial reveal utility */
+/* Entrance & scroll-triggered editorial reveal */
 @keyframes varnana-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -56,11 +56,103 @@
 }
 
 .reveal-ready {
-  animation: varnana-enter 420ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation: varnana-enter 560ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 620ms cubic-bezier(0.2, 0, 0, 1),
+    transform 620ms cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ambient editorial glow in hero */
+@keyframes ambient-breathe {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+.hero-glow {
+  animation: ambient-breathe 6.5s ease-in-out infinite;
+}
+
+/* Subtle infinite marquee ribbon */
+@keyframes marquee-track {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-runner {
+  display: flex;
+  width: max-content;
+  animation: marquee-track 32s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-runner {
+  animation-play-state: paused;
+}
+
+/* Card hover elevation & border glow */
+.editorial-card {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 240ms ease-out,
+    background-color 240ms ease-out;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 65, 24, 0.55);
+}
+
+/* Reel card poster subtle zoom */
+.reel-card img {
+  transition: transform 520ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.reel-card:hover img {
+  transform: scale(1.05);
+}
+
+/* FAQ accordion rotation */
+.faq-chevron {
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.faq-item[data-open='true'] .faq-chevron {
+  transform: rotate(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-ready {
+  .reveal-ready,
+  .hero-glow,
+  .marquee-runner {
     animation: none;
+  }
+  .js-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .editorial-card:hover,
+  .reel-card:hover img {
+    transform: none;
   }
 }

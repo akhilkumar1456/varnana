@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Varnana Creative Agency — Instant Reels &amp; Growth</title>
-  <meta name="description" content="Varnana sends vetted Reel Makers to your event, cafe, or launch—and pairs scroll-stopping 9:16 video with data-driven marketing.">
+  <title>Varnana Creative Agency — Instant Reels, Packages &amp; Growth</title>
+  <meta name="description" content="Varnana sends vetted Reel Makers to your event, cafe, or launch—and pairs scroll-stopping 9:16 video with transparent shoot packages and monthly retainers.">
+  <link rel="canonical" href="https://varnana.pages.dev/">
+  <meta property="og:url" content="https://varnana.pages.dev/">
   <meta property="og:title" content="Varnana Creative Agency — Instant Reels &amp; Growth">
-  <meta property="og:description" content="On-demand Reel Makers, 6h–24h instant delivery, digital marketing, and creative strategy.">
-  <meta property="og:image" content="assets/hero-creator.jpg">
+  <meta property="og:description" content="On-demand Reel Makers, 6h–24h instant delivery, transparent packages, and creative strategy.">
+  <meta property="og:image" content="https://varnana.pages.dev/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://varnana.pages.dev/assets/og-preview.jpg">
   <link rel="icon" type="image/png" href="assets/logo.png">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -18,20 +23,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body class="min-h-screen bg-dark-surface text-dark-on-surface flex flex-col">
+<body class="min-h-screen bg-dark-surface text-dark-on-surface flex flex-col overflow-x-hidden">
 
   <!-- Shared Floating Pill Navigation -->
   <header class="sticky top-0 z-30 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant">
     <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-gutter-md px-gutter-md py-gutter-md md:px-page-margin">
-      <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+      <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
         <img src="assets/logo.png" alt="Varnana Creative Agency" class="h-9 w-auto object-contain rounded-sm">
       </a>
 
       <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-3 py-1.5">
-        <a href="index.html" aria-current="page" class="rounded-full bg-dark-surface-container-high px-4 py-1.5 font-label text-label-lg text-dark-on-surface">
+        <a href="#reels" class="rounded-full bg-dark-surface-container-high px-4 py-1.5 font-label text-label-lg text-dark-on-surface transition-colors duration-state-change ease-state-change hover:text-dark-secondary">
           <span>Reels</span>
         </a>
-        <a href="packages.html" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+        <a href="#packages" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
           <span>Packages</span>
         </a>
         <a href="book.html" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
@@ -51,17 +56,19 @@
 
     <nav id="mobile-nav" hidden aria-label="Mobile" class="md:hidden border-t border-dark-outline-variant bg-dark-surface px-gutter-md py-3">
       <div class="flex flex-col gap-1">
-        <a href="index.html" aria-current="page" class="rounded-lg bg-dark-surface-container-high px-4 py-2.5 font-label text-label-lg text-dark-on-surface">Reels</a>
-        <a href="packages.html" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Packages</a>
+        <a href="#reels" class="rounded-lg bg-dark-surface-container-high px-4 py-2.5 font-label text-label-lg text-dark-on-surface">Reels</a>
+        <a href="#packages" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Packages</a>
         <a href="book.html" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Book a Shoot</a>
       </div>
     </nav>
   </header>
 
-  <main class="flex-1">
+  <main id="top" class="flex-1">
     <!-- Hero Section -->
-    <section class="mx-auto max-w-[1200px] px-gutter-md py-12 md:px-page-margin md:py-16">
-      <div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+    <section class="relative mx-auto max-w-[1200px] px-gutter-md py-12 md:px-page-margin md:py-16">
+      <div aria-hidden="true" class="hero-glow pointer-events-none absolute -top-12 right-4 h-80 w-80 rounded-full bg-brand-vermilion/20 blur-3xl"></div>
+
+      <div class="relative grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
         <div class="flex flex-col items-start gap-gutter-lg lg:col-span-7 reveal-ready">
           <div class="inline-flex items-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-3.5 py-1.5">
             <span class="h-2 w-2 rounded-full bg-brand-vermilion animate-pulse" aria-hidden="true"></span>
@@ -77,13 +84,14 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-gutter-md pt-2">
-            <a href="book.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-dark-inverse-surface px-6 py-3.5 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+            <a href="book.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-dark-inverse-surface px-6 py-3.5 text-dark-inverse-on-surface transition-all duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
               <span class="font-label text-label-lg">Book a Reel Maker</span>
             </a>
 
-            <a href="packages.html" class="inline-flex items-center justify-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-6 py-3.5 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+            <a href="#packages" class="inline-flex items-center justify-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-6 py-3.5 text-dark-on-surface transition-all duration-state-change ease-state-change hover:bg-dark-surface-container hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
               <span class="font-label text-label-lg">View Plans &amp; Pricing</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
             </a>
           </div>
 
@@ -105,10 +113,10 @@
         </div>
 
         <!-- Hero Visual -->
-        <div class="lg:col-span-5 reveal-ready" style="animation-delay: 80ms;">
-          <div class="relative overflow-hidden rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-3">
+        <div class="lg:col-span-5 reveal-ready" style="animation-delay: 110ms;">
+          <div class="editorial-card relative overflow-hidden rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-3">
             <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-dark-surface-container-lowest">
-              <img src="assets/hero-creator.jpg" alt="Varnana Reel Maker filming with a smartphone gimbal" class="h-full w-full object-cover">
+              <img src="assets/hero-creator.jpg" alt="Varnana Reel Maker filming with a smartphone gimbal" class="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105">
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/75 to-transparent p-5">
                 <div class="flex items-center justify-between gap-2">
                   <div>
@@ -124,11 +132,50 @@
       </div>
     </section>
 
+    <!-- Continuous Editorial Motion Ticker -->
+    <div class="marquee-wrap border-y border-dark-outline-variant bg-dark-surface-container-lowest/80 py-3.5 overflow-hidden" aria-hidden="true">
+      <div class="marquee-runner items-center gap-8 font-label text-label-sm uppercase tracking-[0.2em] text-dark-on-surface-variant">
+        <span class="inline-flex items-center gap-8 pr-8">
+          <span class="text-dark-on-surface">Instant Reels</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span>6h–24h Turnaround</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span class="text-dark-on-surface">4K 60fps iPhone + Gimbal</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span>Weddings &amp; Sangeets</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span class="text-dark-on-surface">Cafe &amp; Brand Launches</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span>Meta Ads &amp; Growth Retainers</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span class="text-dark-on-surface">Hyderabad · Bengaluru · Mumbai · Delhi NCR</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+        </span>
+        <span class="inline-flex items-center gap-8 pr-8">
+          <span class="text-dark-on-surface">Instant Reels</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span>6h–24h Turnaround</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span class="text-dark-on-surface">4K 60fps iPhone + Gimbal</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span>Weddings &amp; Sangeets</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span class="text-dark-on-surface">Cafe &amp; Brand Launches</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span>Meta Ads &amp; Growth Retainers</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+          <span class="text-dark-on-surface">Hyderabad · Bengaluru · Mumbai · Delhi NCR</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-vermilion"></span>
+        </span>
+      </div>
+    </div>
+
     <!-- Filterable Reel Showcase -->
-    <section class="border-t border-dark-outline-variant bg-dark-surface-container-lowest py-14">
+    <section id="reels" class="bg-dark-surface-container-lowest py-14 scroll-mt-20">
       <div class="mx-auto max-w-[1200px] px-gutter-md md:px-page-margin">
-        <div class="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between mb-8">
+        <div data-reveal class="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between mb-8">
           <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Recent Work</span>
             <h2 class="font-display italic text-display-md-mobile md:text-display-md text-dark-on-surface">
               Recent Varnana Reels
             </h2>
@@ -164,9 +211,9 @@
     </section>
 
     <!-- What We Do -->
-    <section class="mx-auto max-w-[1200px] px-gutter-md py-16 md:px-page-margin">
+    <section id="capabilities" class="border-t border-dark-outline-variant mx-auto max-w-[1200px] px-gutter-md py-16 md:px-page-margin">
       <div class="flex flex-col gap-gutter-xl">
-        <div class="flex flex-col gap-2 max-w-xl">
+        <div data-reveal class="flex flex-col gap-2 max-w-xl">
           <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Capabilities</span>
           <h2 class="font-display italic text-display-md-mobile md:text-display-md text-dark-on-surface">
             What we do.
@@ -174,20 +221,289 @@
         </div>
 
         <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3 items-stretch">
-          <div class="flex flex-col gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-6">
+          <div data-reveal data-delay="0" class="editorial-card flex flex-col gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-6">
             <span class="material-symbols-outlined text-headline-lg text-dark-secondary" aria-hidden="true">bolt</span>
             <h3 class="font-headline italic text-headline-md text-dark-on-surface">Instant Reels</h3>
             <p class="font-body text-body-md text-dark-on-surface-variant">Short, high-retention vertical video filmed on location and edited to capture attention within the first two seconds.</p>
           </div>
-          <div class="flex flex-col gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-6">
+          <div data-reveal data-delay="80" class="editorial-card flex flex-col gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-6">
             <span class="material-symbols-outlined text-headline-lg text-dark-secondary" aria-hidden="true">trending_up</span>
             <h3 class="font-headline italic text-headline-md text-dark-on-surface">Digital Marketing</h3>
             <p class="font-body text-body-md text-dark-on-surface-variant">Full-funnel SEO, paid Meta ad creatives, and social growth systems engineered to lower acquisition cost.</p>
           </div>
-          <div class="flex flex-col gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-6">
+          <div data-reveal data-delay="160" class="editorial-card flex flex-col gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-6">
             <span class="material-symbols-outlined text-headline-lg text-dark-secondary" aria-hidden="true">calendar_month</span>
             <h3 class="font-headline italic text-headline-md text-dark-on-surface">Content Strategy</h3>
             <p class="font-body text-body-md text-dark-on-surface-variant">Tailored monthly content calendars, shot lists, and hooks built specifically around your audience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages & Pricing (Merged onto Landing Page) -->
+    <section id="packages" class="border-t border-dark-outline-variant bg-dark-surface-container-lowest py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1200px] px-gutter-md md:px-page-margin">
+        <div data-reveal class="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between mb-10">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Transparent Pricing</span>
+            <h2 class="font-display italic text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
+              Choose your plan.
+            </h2>
+            <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+              Switch between single-day on-demand Reel Maker shoots and monthly brand retainers. Month-to-month flexibility with zero lock-in.
+            </p>
+          </div>
+
+          <div class="inline-flex rounded-full border border-dark-outline-variant bg-dark-surface-container-low p-1 self-start" role="group" aria-label="Pricing mode">
+            <button type="button" data-mode="shoots" aria-pressed="true" class="mode-toggle rounded-full bg-dark-inverse-surface px-4 py-2 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg">Shoot Packages</span>
+            </button>
+            <button type="button" data-mode="retainers" aria-pressed="false" class="mode-toggle rounded-full px-4 py-2 text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+              <span class="font-label text-label-lg">Monthly Retainers</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Shoot Packages Grid -->
+        <div id="panel-shoots">
+          <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-3 items-stretch mb-8">
+            <!-- Basic Package -->
+            <article data-pack-id="basic" data-reveal data-delay="0" class="editorial-card flex flex-col justify-between gap-gutter-lg rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Intimate Events</span>
+                  <h3 class="font-headline italic text-headline-lg text-dark-on-surface">Basic Package</h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="pack-price font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹25,000</span>
+                    <span class="pack-duration font-body text-body-md text-dark-on-surface-variant">/ 4 hrs</span>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Perfect for small events and intimate celebrations.</p>
+                <ul class="pack-features flex flex-col gap-3 border-t border-dark-outline-variant pt-4">
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">4 Hours Coverage · 1 Creator</span></li>
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">200+ Edited Photos</span></li>
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">Online Gallery · High Resolution</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="book.html?pack=basic" class="inline-flex w-full items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container px-6 py-3.5 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+                  <span class="font-label text-label-lg">Book Basic Package</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Standard Package (Most Popular) -->
+            <article data-pack-id="standard" data-reveal data-delay="80" class="editorial-card flex flex-col justify-between gap-gutter-lg rounded-xl border-2 border-dark-primary bg-dark-surface-container p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Weddings &amp; Events</span>
+                    <span class="font-label text-label-sm rounded-full bg-dark-secondary-container px-3 py-1 text-dark-on-secondary-container">Most Popular</span>
+                  </div>
+                  <h3 class="font-headline italic text-headline-lg text-dark-on-surface">Standard Package</h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="pack-price font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹45,000</span>
+                    <span class="pack-duration font-body text-body-md text-dark-on-surface-variant">/ 8 hrs</span>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Ideal for weddings and medium sized events.</p>
+                <ul class="pack-features flex flex-col gap-3 border-t border-dark-outline-variant pt-4">
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">8 Hours · 1 Creator + 1 Assistant</span></li>
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">500+ Edited Photos + Online Gallery</span></li>
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">Cinematic Highlight Video (3–5 Min)</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="book.html?pack=standard" class="inline-flex w-full items-center justify-center rounded-full bg-dark-primary px-6 py-3.5 text-dark-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+                  <span class="font-label text-label-lg">Book Standard Package</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Premium Package -->
+            <article data-pack-id="premium" data-reveal data-delay="160" class="editorial-card flex flex-col justify-between gap-gutter-lg rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Big Celebrations</span>
+                  <h3 class="font-headline italic text-headline-lg text-dark-on-surface">Premium Package</h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="pack-price font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹75,000</span>
+                    <span class="pack-duration font-body text-body-md text-dark-on-surface-variant">/ 12 hrs</span>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Best for big celebrations with complete coverage.</p>
+                <ul class="pack-features flex flex-col gap-3 border-t border-dark-outline-variant pt-4">
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">12 Hours · 2 Creators + 1 Assistant</span></li>
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">800+ Photos + 5–7 Min Highlight</span></li>
+                  <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-dark-on-surface">Full Video · Drone (Opt.) · 12×18 Album</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="book.html?pack=premium" class="inline-flex w-full items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container px-6 py-3.5 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+                  <span class="font-label text-label-lg">Book Premium Package</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Specialty & Ultimate Packages -->
+          <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+            <article data-pack-id="ultimate" data-reveal data-delay="0" class="editorial-card flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-title text-title-lg text-dark-on-surface">Ultimate Package</h3>
+                <span class="pack-mono font-mono text-mono-md tabular-nums text-dark-secondary">₹1,25,000 · Full Day</span>
+                <p class="pack-desc font-body text-body-md text-dark-on-surface-variant">2 Creators + 2 Assistants, unlimited photos, 7–10 min film, drone, album &amp; pre-wedding.</p>
+              </div>
+              <a href="book.html?pack=ultimate" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary inline-flex items-center gap-1">
+                <span>Book Ultimate</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article data-pack-id="corporate" data-reveal data-delay="60" class="editorial-card flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-title text-title-lg text-dark-on-surface">Corporate Event</h3>
+                <span class="pack-mono font-mono text-mono-md tabular-nums text-dark-secondary">₹19,999 · Event</span>
+                <p class="pack-desc font-body text-body-md text-dark-on-surface-variant">1 Creator, 200+ high-res edited photos, event highlights video &amp; online gallery.</p>
+              </div>
+              <a href="book.html?pack=corporate" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary inline-flex items-center gap-1">
+                <span>Book Corporate</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article data-pack-id="half-day" data-reveal data-delay="120" class="editorial-card flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-title text-title-lg text-dark-on-surface">Half Day Shoot</h3>
+                <span class="pack-mono font-mono text-mono-md tabular-nums text-dark-secondary">₹14,999 · 4 hrs</span>
+                <p class="pack-desc font-body text-body-md text-dark-on-surface-variant">4 hours coverage, 1 Creator, 100+ edited photos, basic retouching &amp; online gallery.</p>
+              </div>
+              <a href="book.html?pack=half-day" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary inline-flex items-center gap-1">
+                <span>Book Half Day</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <article data-pack-id="newborn" data-reveal data-delay="180" class="editorial-card flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-title text-title-lg text-dark-on-surface">Newborn Photoshoot</h3>
+                <span class="pack-mono font-mono text-mono-md tabular-nums text-dark-secondary">₹12,999 · 3 Sets</span>
+                <p class="pack-desc font-body text-body-md text-dark-on-surface-variant">1 Creator, 3 themed sets, 50 edited photos, and curated studio props included.</p>
+              </div>
+              <a href="book.html?pack=newborn" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary inline-flex items-center gap-1">
+                <span>Book Newborn</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Monthly Retainers Grid -->
+        <div id="panel-retainers" hidden>
+          <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-3 items-stretch">
+            <article data-pack-id="starter" class="editorial-card flex flex-col justify-between gap-gutter-lg rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">New Brands</span>
+                  <h3 class="font-headline italic text-headline-lg text-dark-on-surface">Starter</h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="pack-price font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹17,500</span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant">/ mo</span>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant">10 Posts + 10 Carousels + 15 Stories, Reels &amp; Video Editing, Basic SEO.</p>
+              </div>
+              <footer>
+                <a href="book.html?pack=starter&amp;mode=retainers" class="inline-flex w-full items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container px-6 py-3.5 text-dark-on-surface transition-colors hover:bg-dark-surface-container-high">
+                  <span class="font-label text-label-lg">Get Started with Starter</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-pack-id="growth" class="editorial-card flex flex-col justify-between gap-gutter-lg rounded-xl border-2 border-dark-primary bg-dark-surface-container p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Most Popular</span>
+                  <h3 class="font-headline italic text-headline-lg text-dark-on-surface">Growth</h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="pack-price font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹22,000</span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant">/ mo</span>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant">12 Posts + 10 Carousels + 15 Stories, Full SEO Optimization, Paid Ad Campaigns.</p>
+              </div>
+              <footer>
+                <a href="book.html?pack=growth&amp;mode=retainers" class="inline-flex w-full items-center justify-center rounded-full bg-dark-primary px-6 py-3.5 text-dark-on-primary transition-colors hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+                  <span class="font-label text-label-lg">Get Started with Growth</span>
+                </a>
+              </footer>
+            </article>
+
+            <article data-pack-id="pro" class="editorial-card flex flex-col justify-between gap-gutter-lg rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">All-In-One</span>
+                  <h3 class="font-headline italic text-headline-lg text-dark-on-surface">Pro</h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="pack-price font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹26,000</span>
+                    <span class="font-body text-body-md text-dark-on-surface-variant">/ mo</span>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-dark-on-surface-variant">15 Posts + 10 Carousels + 15 Stories, Priority Reels, Full SEO &amp; Paid Ads.</p>
+              </div>
+              <footer>
+                <a href="book.html?pack=pro&amp;mode=retainers" class="inline-flex w-full items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container px-6 py-3.5 text-dark-on-surface transition-colors hover:bg-dark-surface-container-high">
+                  <span class="font-label text-label-lg">Get Started with Pro</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FAQ Accordions -->
+    <section id="faq" class="border-t border-dark-outline-variant py-14">
+      <div class="mx-auto max-w-[1200px] px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12 items-start">
+          <div data-reveal class="lg:col-span-4 flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">FAQ</span>
+            <h2 class="font-headline italic text-headline-lg text-dark-on-surface">Got questions?</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant">
+              Everything you need to know before booking your Reel Maker or monthly growth retainer.
+            </p>
+          </div>
+
+          <div data-reveal data-delay="80" class="lg:col-span-8 flex flex-col gap-3">
+            <div class="faq-item rounded-xl border border-dark-outline-variant bg-dark-surface-container-low" data-open="true">
+              <button type="button" aria-expanded="true" class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="font-title text-title-lg text-dark-on-surface">How long are your retainer contracts?</span>
+                <span class="faq-chevron material-symbols-outlined text-dark-secondary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-5">
+                <p class="font-body text-body-md text-dark-on-surface-variant">Month-to-month flexibility so you can scale up for launches or pause without long-term lock-ins.</p>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-xl border border-dark-outline-variant bg-dark-surface-container-low" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="font-title text-title-lg text-dark-on-surface">Who shoots the video content?</span>
+                <span class="faq-chevron material-symbols-outlined text-dark-secondary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-5" hidden>
+                <p class="font-body text-body-md text-dark-on-surface-variant">We send our vetted on-site Reel Makers equipped with iPhone 16 Pro gimbal rigs directly to your venue, or supply guided shot lists for remote edits.</p>
+              </div>
+            </div>
+
+            <div class="faq-item rounded-xl border border-dark-outline-variant bg-dark-surface-container-low" data-open="false">
+              <button type="button" aria-expanded="false" class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="font-title text-title-lg text-dark-on-surface">How fast are Instant Reels delivered?</span>
+                <span class="faq-chevron material-symbols-outlined text-dark-secondary shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="faq-panel px-5 pb-5" hidden>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Most event and brand reels are color-graded, cut, and delivered within 6–24 hours—or inside 3 hours with our Express add-on.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -204,8 +520,8 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-gutter-xl">
-        <a href="index.html" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Reels</a>
-        <a href="packages.html" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Packages</a>
+        <a href="#reels" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Reels</a>
+        <a href="#packages" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Packages</a>
         <a href="book.html" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Book a Shoot</a>
         <a href="https://www.instagram.com/varnanacreative/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-dark-secondary hover:text-dark-on-surface inline-flex items-center gap-1">
           <span>Instagram</span>
@@ -256,6 +572,9 @@
     (function () {
       const store = window.VarnanaStore;
       store.initMobileMenu();
+      store.initPricingToggle();
+      store.syncPlanCards();
+      store.initFaqAccordions();
 
       const grid = document.getElementById('reel-grid');
       const emptyState = document.getElementById('reel-empty-state');
@@ -296,13 +615,15 @@
         modal.hidden = false;
       }
 
-      function createReelElement(reel) {
+      function createReelElement(reel, index) {
         const catSlug = (reel.cat || 'weddings').toLowerCase();
         const safeImg = store.sanitizeImageSrc(reel.img, reel.cat);
 
         const article = document.createElement('article');
         article.setAttribute('data-category', catSlug);
-        article.className = 'reel-card flex flex-col justify-between overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface-container-low transition-transform duration-state-change ease-state-change hover:-translate-y-1';
+        article.setAttribute('data-reveal', '');
+        article.setAttribute('data-delay', String((index % 4) * 70));
+        article.className = 'reel-card editorial-card group flex flex-col justify-between overflow-hidden rounded-lg border border-dark-outline-variant bg-dark-surface-container-low';
 
         const mediaWrap = document.createElement('div');
         mediaWrap.className = 'relative aspect-[9/16] w-full overflow-hidden bg-dark-surface';
@@ -326,7 +647,7 @@
         playBtn.type = 'button';
         playBtn.setAttribute('aria-label', 'Play ' + (reel.title || 'reel') + ' reel');
         playBtn.className = 'absolute inset-0 flex items-center justify-center bg-dark-surface/20 transition-colors hover:bg-dark-surface/40';
-        playBtn.innerHTML = '<span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-dark-inverse-surface text-brand-vermilion"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">play_arrow</span></span>';
+        playBtn.innerHTML = '<span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-dark-inverse-surface text-brand-vermilion transition-transform duration-200 group-hover:scale-110"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">play_arrow</span></span>';
         playBtn.addEventListener('click', () => openReelModal(reel));
 
         const overlay = document.createElement('div');
@@ -367,7 +688,7 @@
       function renderReels() {
         const reels = store.getReels();
         grid.innerHTML = '';
-        reels.forEach((r) => grid.appendChild(createReelElement(r)));
+        reels.forEach((r, idx) => grid.appendChild(createReelElement(r, idx)));
         applyFilter(activeFilter);
       }
 
@@ -383,7 +704,10 @@
         grid.querySelectorAll('.reel-card').forEach((card) => {
           const show = filter === 'all' || card.getAttribute('data-category') === filter;
           card.hidden = !show;
-          if (show) visibleCount += 1;
+          if (show) {
+            card.classList.add('is-visible');
+            visibleCount += 1;
+          }
         });
         emptyState.hidden = visibleCount > 0;
       }
@@ -403,6 +727,7 @@
       }
 
       renderReels();
+      store.initScrollReveal();
     })();
   </script>
 </body>

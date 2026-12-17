@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Varnana Creative Agency — Packages &amp; Pricing</title>
   <meta name="description" content="Explore transparent single-day shoot packages and monthly creative retainers from Varnana Creative Agency.">
+  <link rel="canonical" href="https://varnana.pages.dev/packages.html">
+  <meta property="og:url" content="https://varnana.pages.dev/packages.html">
   <meta property="og:title" content="Varnana Creative Agency — Packages &amp; Pricing">
   <meta property="og:description" content="On-demand Reel Maker shoot packages and monthly growth retainers with zero lock-in.">
-  <meta property="og:image" content="assets/hero-creator.jpg">
+  <meta property="og:image" content="https://varnana.pages.dev/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://varnana.pages.dev/assets/og-preview.jpg">
   <link rel="icon" type="image/png" href="assets/logo.png">
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -27,7 +33,7 @@
       </a>
 
       <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-3 py-1.5">
-        <a href="index.html" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+        <a href="index.html#reels" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
           <span>Reels</span>
         </a>
         <a href="packages.html" aria-current="page" class="rounded-full bg-dark-surface-container-high px-4 py-1.5 font-label text-label-lg text-dark-on-surface">
@@ -50,7 +56,7 @@
 
     <nav id="mobile-nav" hidden aria-label="Mobile" class="md:hidden border-t border-dark-outline-variant bg-dark-surface px-gutter-md py-3">
       <div class="flex flex-col gap-1">
-        <a href="index.html" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Reels</a>
+        <a href="index.html#reels" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Reels</a>
         <a href="packages.html" aria-current="page" class="rounded-lg bg-dark-surface-container-high px-4 py-2.5 font-label text-label-lg text-dark-on-surface">Packages</a>
         <a href="book.html" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Book a Shoot</a>
       </div>
@@ -330,92 +336,9 @@
     (function () {
       const store = window.VarnanaStore;
       store.initMobileMenu();
-
-      const toggles = document.querySelectorAll('.mode-toggle');
-      const retainers = document.getElementById('panel-retainers');
-      const shoots = document.getElementById('panel-shoots');
-
-      const ACTIVE_TOGGLE = 'mode-toggle rounded-full bg-dark-inverse-surface px-4 py-2 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change';
-      const IDLE_TOGGLE = 'mode-toggle rounded-full px-4 py-2 text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface';
-
-      function setMode(mode) {
-        toggles.forEach((t) => {
-          const active = t.getAttribute('data-mode') === mode;
-          t.setAttribute('aria-pressed', active ? 'true' : 'false');
-          t.className = active ? ACTIVE_TOGGLE : IDLE_TOGGLE;
-        });
-        retainers.hidden = mode !== 'retainers';
-        shoots.hidden = mode !== 'shoots';
-      }
-
-      toggles.forEach((btn) => {
-        btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode')));
-      });
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('mode') === 'retainers') {
-        setMode('retainers');
-      }
-
-      // Sync customized plan pricing, durations, and deliverables published via Admin Studio
-      const savedPlans = store.getPlans();
-      const slugs = ['basic', 'standard', 'premium', 'ultimate', 'corporate', 'half-day', 'newborn', 'starter', 'growth', 'pro'];
-      slugs.forEach((slug) => {
-        const card = document.querySelector('article[data-pack-id="' + slug + '"]');
-        if (!card) return;
-
-        const priceVal = Number(savedPlans[slug + '-price']);
-        const durationVal = savedPlans[slug + '-duration'];
-        const descVal = savedPlans[slug + '-desc'];
-
-        if (priceVal > 0) {
-          const formatted = store.formatINR(priceVal);
-          const bigPrice = card.querySelector('.pack-price');
-          const monoPrice = card.querySelector('.pack-mono');
-          if (bigPrice) bigPrice.textContent = formatted;
-          if (monoPrice) {
-            const parts = monoPrice.textContent.split('·');
-            monoPrice.textContent = formatted + (parts[1] ? ' ·' + parts[1] : '');
-          }
-        }
-
-        if (durationVal) {
-          const durEl = card.querySelector('.pack-duration');
-          const monoPrice = card.querySelector('.pack-mono');
-          if (durEl) durEl.textContent = '/ ' + durationVal;
-          if (monoPrice) {
-            const left = monoPrice.textContent.split('·')[0].trim();
-            monoPrice.textContent = left + ' · ' + durationVal;
-          }
-        }
-
-        if (descVal) {
-          const descEl = card.querySelector('.pack-desc');
-          const listEl = card.querySelector('.pack-features');
-          if (descEl) {
-            descEl.textContent = descVal;
-          } else if (listEl) {
-            const items = descVal.split('·').map((s) => s.trim()).filter(Boolean);
-            if (items.length > 0) {
-              listEl.innerHTML = '';
-              items.forEach((text) => {
-                const li = document.createElement('li');
-                li.className = 'flex items-center gap-2.5';
-                const icon = document.createElement('span');
-                icon.className = 'material-symbols-outlined text-title-lg text-dark-secondary';
-                icon.setAttribute('aria-hidden', 'true');
-                icon.textContent = 'check_circle';
-                const span = document.createElement('span');
-                span.className = 'font-body text-body-md text-dark-on-surface';
-                span.textContent = text;
-                li.appendChild(icon);
-                li.appendChild(span);
-                listEl.appendChild(li);
-              });
-            }
-          }
-        }
-      });
+      store.initPricingToggle();
+      store.syncPlanCards();
+      store.initScrollReveal();
     })();
   </script>
 </body>
