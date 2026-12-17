@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varnana Creative Agency — Book a Shoot</title>
+  <meta name="description" content="Configure your Varnana Reel Maker shoot or monthly retainer and send details directly to WhatsApp for instant confirmation.">
+  <meta property="og:title" content="Varnana Creative Agency — Book a Shoot">
+  <meta property="og:description" content="Pick your occasion, shoot package, and schedule—instant WhatsApp confirmation in 15 minutes.">
+  <meta property="og:image" content="assets/hero-creator.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="min-h-screen bg-dark-surface text-dark-on-surface flex flex-col">
+
+  <!-- Shared Floating Pill Navigation -->
+  <header class="sticky top-0 z-30 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-gutter-md px-gutter-md py-gutter-md md:px-page-margin">
+      <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+        <img src="assets/logo.png" alt="Varnana Creative Agency" class="h-9 w-auto object-contain rounded-sm">
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-3 py-1.5">
+        <a href="index.html" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+          <span>Reels</span>
+        </a>
+        <a href="packages.html" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+          <span>Packages</span>
+        </a>
+        <a href="book.html" aria-current="page" class="rounded-full bg-dark-surface-container-high px-4 py-1.5 font-label text-label-lg text-dark-on-surface">
+          <span>Book a Shoot</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#booking-form" class="inline-flex items-center justify-center gap-2 rounded-full bg-dark-primary px-5 py-2.5 text-dark-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+          <span class="font-label text-label-lg">Book a Reel Maker</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface transition-colors hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" hidden aria-label="Mobile" class="md:hidden border-t border-dark-outline-variant bg-dark-surface px-gutter-md py-3">
+      <div class="flex flex-col gap-1">
+        <a href="index.html" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Reels</a>
+        <a href="packages.html" class="rounded-lg px-4 py-2.5 font-label text-label-lg text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface">Packages</a>
+        <a href="book.html" aria-current="page" class="rounded-lg bg-dark-surface-container-high px-4 py-2.5 font-label text-label-lg text-dark-on-surface">Book a Shoot</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="mx-auto max-w-[1200px] px-gutter-md py-12 md:px-page-margin">
+      <div class="flex flex-col gap-2 mb-10 max-w-2xl reveal-ready">
+        <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Instant WhatsApp Booking</span>
+        <h1 class="font-display italic text-display-md-mobile md:text-display-md text-dark-on-surface">
+          Ready to scale or shoot?
+        </h1>
+        <p class="font-body text-body-lg text-dark-on-surface-variant">
+          Pick your occasion, pack, and venue details. We reply directly on WhatsApp to confirm your Reel Maker.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12 items-start">
+        <!-- Left: Booking Form -->
+        <form id="booking-form" class="flex flex-col gap-10 lg:col-span-8">
+
+          <!-- Step 1: Occasion -->
+          <fieldset class="flex flex-col gap-4">
+            <legend class="font-headline italic text-headline-md text-dark-on-surface mb-1">
+              1. What are we filming?
+            </legend>
+            <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 items-stretch">
+              <button type="button" data-occasion="Weddings & Celebrations" aria-pressed="true" class="occasion-card flex flex-col gap-2 rounded-lg border-2 border-dark-primary bg-dark-surface-container p-5 text-left transition-colors duration-state-change ease-state-change">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-title text-title-lg text-dark-on-surface">Weddings &amp; Celebrations</span>
+                  <span class="occasion-check material-symbols-outlined text-dark-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-body text-body-md text-dark-on-surface-variant">Sangeet, haldi, reception, and candid family reels.</span>
+              </button>
+
+              <button type="button" data-occasion="Birthdays & Personal" aria-pressed="false" class="occasion-card flex flex-col gap-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-title text-title-lg text-dark-on-surface">Birthdays &amp; Personal</span>
+                  <span class="occasion-check material-symbols-outlined text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span class="font-body text-body-md text-dark-on-surface-variant">Milestone parties, proposals, and car deliveries.</span>
+              </button>
+
+              <button type="button" data-occasion="Brands & Retainers" aria-pressed="false" class="occasion-card flex flex-col gap-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-title text-title-lg text-dark-on-surface">Brands &amp; Retainers</span>
+                  <span class="occasion-check material-symbols-outlined text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span class="font-body text-body-md text-dark-on-surface-variant">Monthly reels, SEO, and paid ad campaigns.</span>
+              </button>
+
+              <button type="button" data-occasion="Creators & Influencers" aria-pressed="false" class="occasion-card flex flex-col gap-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-title text-title-lg text-dark-on-surface">Creators &amp; Influencers</span>
+                  <span class="occasion-check material-symbols-outlined text-dark-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span class="font-body text-body-md text-dark-on-surface-variant">Lookbooks, transitions, and batch reel days.</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Package & Add-Ons -->
+          <fieldset class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-1">
+              <legend class="font-headline italic text-headline-md text-dark-on-surface">
+                2. Choose your pack &amp; add-ons
+              </legend>
+              <div class="inline-flex rounded-full border border-dark-outline-variant bg-dark-surface-container-low p-1" role="group" aria-label="Package type">
+                <button type="button" data-pack-mode="shoots" aria-pressed="true" class="pack-mode-btn rounded-full bg-dark-inverse-surface px-3.5 py-1.5 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-sm">Single Shoots</span>
+                </button>
+                <button type="button" data-pack-mode="retainers" aria-pressed="false" class="pack-mode-btn rounded-full px-3.5 py-1.5 text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+                  <span class="font-label text-label-sm">Monthly Retainers</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Single Shoot Packs -->
+            <div id="packs-shoots" class="grid grid-cols-1 gap-gutter-md md:grid-cols-3 items-stretch">
+              <button type="button" data-pack-id="newborn" data-pack="Newborn Photoshoot" data-price="12999" data-delivery="3 Sets" data-suffix="" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Newborn Photoshoot</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">3 sets · 50 photos + Props</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹12,999</span>
+              </button>
+
+              <button type="button" data-pack-id="half-day" data-pack="Half Day Shoot" data-price="14999" data-delivery="4 hours" data-suffix="" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Half Day Shoot</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">4 hrs · 100+ photos</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹14,999</span>
+              </button>
+
+              <button type="button" data-pack-id="corporate" data-pack="Corporate Event" data-price="19999" data-delivery="Event" data-suffix="" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Corporate Event</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">200+ photos + Highlights</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹19,999</span>
+              </button>
+
+              <button type="button" data-pack-id="basic" data-pack="Basic Package" data-price="25000" data-delivery="4 hrs" data-suffix="" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Basic Package</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">4 hrs · 200+ photos</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹25,000</span>
+              </button>
+
+              <button type="button" data-pack-id="standard" data-pack="Standard Package" data-price="45000" data-delivery="8 hrs" data-suffix="" aria-pressed="true" class="pack-card flex flex-col justify-between gap-3 rounded-lg border-2 border-dark-primary bg-dark-surface-container p-5 text-left transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Standard Package</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">8 hrs · 500+ photos + Highlight</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-secondary">₹45,000</span>
+              </button>
+
+              <button type="button" data-pack-id="premium" data-pack="Premium Package" data-price="75000" data-delivery="12 hrs" data-suffix="" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Premium Package</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">12 hrs · 800+ photos + Album</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹75,000</span>
+              </button>
+
+              <button type="button" data-pack-id="ultimate" data-pack="Ultimate Package" data-price="125000" data-delivery="Full Day" data-suffix="" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Ultimate Package</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">Full day · Unlimited + Pre-Wed</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹1,25,000</span>
+              </button>
+            </div>
+
+            <!-- Monthly Retainer Plans -->
+            <div id="packs-retainers" hidden class="grid grid-cols-1 gap-gutter-md md:grid-cols-3 items-stretch">
+              <button type="button" data-pack-id="starter" data-pack="Starter Retainer" data-price="17500" data-delivery="Monthly" data-suffix="/mo" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Starter</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">10 posts · Reels + SEO</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹17,500/mo</span>
+              </button>
+
+              <button type="button" data-pack-id="growth" data-pack="Growth Retainer" data-price="22000" data-delivery="Monthly" data-suffix="/mo" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Growth</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">12 posts · Full SEO + Ads</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹22,000/mo</span>
+              </button>
+
+              <button type="button" data-pack-id="pro" data-pack="Pro Retainer" data-price="26000" data-delivery="Monthly" data-suffix="/mo" aria-pressed="false" class="pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+                <div class="flex flex-col gap-1">
+                  <span class="font-title text-title-lg text-dark-on-surface">Pro</span>
+                  <span class="pack-card-desc font-body text-body-md text-dark-on-surface-variant">15 posts · Priority Reels</span>
+                </div>
+                <span class="font-mono text-mono-md tabular-nums text-dark-on-surface">₹26,000/mo</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button type="button" data-addon="3-Hour Express" data-addon-price="1499" aria-pressed="false" class="addon-chip inline-flex items-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">bolt</span>
+                <span class="font-label text-label-lg">3-Hour Express (+₹1,499)</span>
+              </button>
+              <button type="button" data-addon="Drone Aerials" data-addon-price="2999" aria-pressed="false" class="addon-chip inline-flex items-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">flight</span>
+                <span class="font-label text-label-lg">Drone Aerials (+₹2,999)</span>
+              </button>
+              <button type="button" data-addon="Extra Edited Reel" data-addon-price="999" aria-pressed="false" class="addon-chip inline-flex items-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">add_circle</span>
+                <span class="font-label text-label-lg">Extra Reel (+₹999)</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Shoot Details -->
+          <fieldset class="flex flex-col gap-5">
+            <legend class="font-headline italic text-headline-md text-dark-on-surface mb-1">
+              3. City, schedule &amp; contact
+            </legend>
+            <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">City</span>
+                <select id="city-select" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-4 py-3 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi NCR">Delhi NCR</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">Preferred time slot</span>
+                <select id="slot-select" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-4 py-3 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+                  <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                  <option value="Golden Hour (4 PM – 7 PM)" selected>Golden Hour (4 PM – 7 PM)</option>
+                  <option value="Evening / Night (7 PM – 11 PM)">Evening / Night (7 PM – 11 PM)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">Shoot date</span>
+                <input id="date-input" type="date" value="2026-12-24" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-4 py-3 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">WhatsApp number</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-dark-on-surface-variant text-title-lg">call</span>
+                  <input id="phone-input" type="tel" placeholder="+91 98490 22114" inputmode="tel" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low pl-11 pr-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">Your name or brand</span>
+                <input id="name-input" type="text" placeholder="Varnana Studio" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">Venue or Instagram handle</span>
+                <input id="venue-input" type="text" placeholder="@varnanacreative · Jubilee Hills" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-dark-on-surface">Shoot notes or inspo reel link (optional)</span>
+              <textarea id="notes-input" rows="3" placeholder="Share a reference reel link, song vibe, or key moments you want captured..." class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-4 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary"></textarea>
+            </label>
+          </fieldset>
+        </form>
+
+        <!-- Right: Sticky Shoot Summary -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <div class="flex flex-col gap-gutter-lg rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl">
+            <div class="flex items-center justify-between gap-2 border-b border-dark-outline-variant pb-4">
+              <h2 class="font-headline italic text-headline-md text-dark-on-surface">Summary</h2>
+              <span class="font-label text-label-sm rounded-full bg-dark-secondary-container px-3 py-1 text-dark-on-secondary-container shrink-0">0% advance</span>
+            </div>
+
+            <dl class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-md text-dark-on-surface-variant">Occasion</dt>
+                <dd id="summary-occasion" class="font-label text-label-lg text-dark-on-surface text-right">Weddings &amp; Celebrations</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-md text-dark-on-surface-variant">Package</dt>
+                <dd id="summary-pack" class="font-label text-label-lg text-dark-on-surface text-right">Standard Package</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-md text-dark-on-surface-variant">City &amp; Date</dt>
+                <dd id="summary-schedule" class="font-mono text-mono-md tabular-nums text-dark-on-surface text-right">Hyderabad · 24 Dec</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-md text-dark-on-surface-variant">Time Slot</dt>
+                <dd id="summary-slot" class="font-body text-body-md text-dark-on-surface text-right">Golden Hour (4 PM – 7 PM)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-md text-dark-on-surface-variant">Coverage / ETA</dt>
+                <dd id="summary-delivery" class="font-mono text-mono-md tabular-nums text-dark-on-surface text-right">8 hrs</dd>
+              </div>
+              <div id="summary-addons-row" class="flex items-start justify-between gap-2" hidden>
+                <dt class="font-body text-body-md text-dark-on-surface-variant">Add-ons</dt>
+                <dd id="summary-addons" class="font-body text-body-md text-dark-on-surface text-right"></dd>
+              </div>
+            </dl>
+
+            <div class="flex items-baseline justify-between gap-3 border-t border-dark-outline-variant pt-4">
+              <span class="font-title text-title-lg text-dark-on-surface">Estimated Total</span>
+              <span id="summary-total" class="font-headline text-headline-lg tabular-nums text-dark-secondary text-right">₹45,000</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <button id="lock-slot-btn" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-inverse-surface px-6 py-3.5 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+                <span class="font-label text-label-lg">Send via WhatsApp</span>
+              </button>
+              <p id="phone-error" hidden role="alert" class="font-body text-body-md text-dark-secondary text-center">
+                Enter your WhatsApp number above so we can confirm your Reel Maker.
+              </p>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-center">
+                Instant reply · Creator confirmed within 15 mins
+              </p>
+            </div>
+
+            <div id="booking-confirmation" hidden class="flex flex-col gap-3 rounded-lg border border-dark-primary bg-dark-surface-container p-4">
+              <div>
+                <p id="booking-ref-label" class="font-label text-label-lg text-dark-secondary">Slot requested · #VRN-4092</p>
+                <p class="font-body text-body-md text-dark-on-surface-variant mt-1">
+                  A Varnana coordinator will WhatsApp your assigned Reel Maker profile within 15 minutes.
+                </p>
+              </div>
+              <a id="whatsapp-launch-link" href="https://wa.me/919849022114" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-primary px-4 py-2.5 text-dark-on-primary transition-colors hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+                <span class="font-label text-label-lg">Open WhatsApp Summary</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-gutter-lg px-gutter-md py-10 md:flex-row md:items-center md:justify-between md:px-page-margin">
+      <div class="flex flex-col gap-2">
+        <img src="assets/logo.png" alt="Varnana Creative Agency" class="h-8 w-fit object-contain rounded-sm">
+        <p class="font-body text-body-md text-dark-on-surface-variant">
+          On-demand Reel Makers, digital marketing, and creative strategy.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xl">
+        <a href="index.html" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Reels</a>
+        <a href="packages.html" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Packages</a>
+        <a href="book.html" class="font-label text-label-lg text-dark-on-surface hover:text-dark-secondary">Book a Shoot</a>
+        <a href="https://www.instagram.com/varnanacreative/" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-dark-secondary hover:text-dark-on-surface inline-flex items-center gap-1">
+          <span>Instagram</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/store.js"></script>
+  <script>
+    (function () {
+      const store = window.VarnanaStore;
+      store.initMobileMenu();
+
+      let basePrice = 45000;
+      let priceSuffix = '';
+      const activeAddons = new Map();
+
+      function updateSummary() {
+        let addonsTotal = 0;
+        const names = [];
+        activeAddons.forEach((price, name) => {
+          addonsTotal += price;
+          names.push(name);
+        });
+
+        const totalEl = document.getElementById('summary-total');
+        if (priceSuffix && addonsTotal > 0) {
+          totalEl.textContent = store.formatINR(basePrice) + priceSuffix + ' + ' + store.formatINR(addonsTotal);
+        } else {
+          totalEl.textContent = store.formatINR(basePrice + addonsTotal) + priceSuffix;
+        }
+
+        const addonsRow = document.getElementById('summary-addons-row');
+        const addonsEl = document.getElementById('summary-addons');
+        if (names.length > 0) {
+          addonsRow.hidden = false;
+          addonsEl.textContent = names.join(', ');
+        } else {
+          addonsRow.hidden = true;
+          addonsEl.textContent = '';
+        }
+      }
+
+      function updateScheduleSummary() {
+        const city = document.getElementById('city-select').value;
+        const rawDate = document.getElementById('date-input').value;
+        let dateLabel = '24 Dec';
+        if (rawDate) {
+          const d = new Date(rawDate + 'T00:00:00');
+          if (!isNaN(d.getTime())) {
+            dateLabel = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+          }
+        }
+        document.getElementById('summary-schedule').textContent = city + ' · ' + dateLabel;
+        document.getElementById('summary-slot').textContent = document.getElementById('slot-select').value;
+      }
+
+      document.getElementById('city-select').addEventListener('change', updateScheduleSummary);
+      document.getElementById('date-input').addEventListener('change', updateScheduleSummary);
+      document.getElementById('slot-select').addEventListener('change', updateScheduleSummary);
+
+      const ACTIVE_MODE = 'pack-mode-btn rounded-full bg-dark-inverse-surface px-3.5 py-1.5 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change';
+      const IDLE_MODE = 'pack-mode-btn rounded-full px-3.5 py-1.5 text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface';
+
+      function switchPackMode(mode) {
+        document.querySelectorAll('.pack-mode-btn').forEach((b) => {
+          const active = b.getAttribute('data-pack-mode') === mode;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active ? ACTIVE_MODE : IDLE_MODE;
+        });
+        document.getElementById('packs-shoots').hidden = mode !== 'shoots';
+        document.getElementById('packs-retainers').hidden = mode !== 'retainers';
+      }
+
+      document.querySelectorAll('.pack-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchPackMode(btn.getAttribute('data-pack-mode')));
+      });
+
+      const ACTIVE_OCCASION = 'occasion-card flex flex-col gap-2 rounded-lg border-2 border-dark-primary bg-dark-surface-container p-5 text-left transition-colors duration-state-change ease-state-change';
+      const IDLE_OCCASION = 'occasion-card flex flex-col gap-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary';
+
+      function selectOccasionCard(card) {
+        document.querySelectorAll('.occasion-card').forEach((c) => {
+          const active = c === card;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active ? ACTIVE_OCCASION : IDLE_OCCASION;
+          const icon = c.querySelector('.occasion-check');
+          icon.textContent = active ? 'check_circle' : 'radio_button_unchecked';
+          icon.className = active
+            ? 'occasion-check material-symbols-outlined text-dark-secondary'
+            : 'occasion-check material-symbols-outlined text-dark-outline';
+          icon.style.fontVariationSettings = active ? "'FILL' 1" : "'FILL' 0";
+        });
+        document.getElementById('summary-occasion').textContent = card.getAttribute('data-occasion');
+      }
+
+      document.querySelectorAll('.occasion-card').forEach((card) => {
+        card.addEventListener('click', () => selectOccasionCard(card));
+      });
+
+      const ACTIVE_PACK = 'pack-card flex flex-col justify-between gap-3 rounded-lg border-2 border-dark-primary bg-dark-surface-container p-5 text-left transition-colors duration-state-change ease-state-change';
+      const IDLE_PACK = 'pack-card flex flex-col justify-between gap-3 rounded-lg border border-dark-outline-variant bg-dark-surface-container-low p-5 text-left transition-colors duration-state-change ease-state-change hover:border-dark-primary';
+
+      function selectPackCard(card) {
+        document.querySelectorAll('.pack-card').forEach((c) => {
+          const active = c === card;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active ? ACTIVE_PACK : IDLE_PACK;
+          const mono = c.querySelector('.font-mono');
+          if (mono) {
+            mono.className = active
+              ? 'font-mono text-mono-md tabular-nums text-dark-secondary'
+              : 'font-mono text-mono-md tabular-nums text-dark-on-surface';
+          }
+        });
+        basePrice = Number(card.getAttribute('data-price'));
+        priceSuffix = card.getAttribute('data-suffix') || '';
+        document.getElementById('summary-pack').textContent = card.getAttribute('data-pack');
+        document.getElementById('summary-delivery').textContent = card.getAttribute('data-delivery');
+        updateSummary();
+      }
+
+      document.querySelectorAll('.pack-card').forEach((card) => {
+        card.addEventListener('click', () => selectPackCard(card));
+      });
+
+      // Apply plan customizations from Admin Studio
+      const savedPlans = store.getPlans();
+      document.querySelectorAll('.pack-card[data-pack-id]').forEach((card) => {
+        const id = card.getAttribute('data-pack-id');
+        const val = Number(savedPlans[id + '-price']);
+        const dur = savedPlans[id + '-duration'];
+        const desc = savedPlans[id + '-desc'];
+
+        if (val > 0) {
+          card.setAttribute('data-price', String(val));
+          const suffix = card.getAttribute('data-suffix') || '';
+          const priceEl = card.querySelector('.font-mono');
+          if (priceEl) priceEl.textContent = store.formatINR(val) + suffix;
+        }
+        if (dur) {
+          card.setAttribute('data-delivery', dur);
+        }
+        if (desc) {
+          const descEl = card.querySelector('.pack-card-desc');
+          if (descEl) descEl.textContent = desc;
+        }
+        if (card.getAttribute('aria-pressed') === 'true') {
+          basePrice = Number(card.getAttribute('data-price'));
+          document.getElementById('summary-delivery').textContent = card.getAttribute('data-delivery');
+        }
+      });
+
+      // Deep-link URL parameter selection (?occasion=...&mode=...&pack=...)
+      const params = new URLSearchParams(window.location.search);
+      const paramOccasion = params.get('occasion');
+      if (paramOccasion) {
+        const matchedOcc = Array.from(document.querySelectorAll('.occasion-card')).find(
+          (c) => c.getAttribute('data-occasion').toLowerCase() === paramOccasion.toLowerCase()
+        );
+        if (matchedOcc) selectOccasionCard(matchedOcc);
+      }
+
+      const paramMode = params.get('mode');
+      const paramPack = params.get('pack');
+      if (paramMode === 'retainers' || paramMode === 'shoots') {
+        switchPackMode(paramMode);
+      }
+      if (paramPack) {
+        const matched = document.querySelector('.pack-card[data-pack-id="' + paramPack + '"]');
+        if (matched) {
+          if (matched.closest('#packs-retainers')) switchPackMode('retainers');
+          selectPackCard(matched);
+        }
+      }
+
+      const ACTIVE_ADDON = 'addon-chip inline-flex items-center gap-2 rounded-full bg-dark-inverse-surface px-4 py-2 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change';
+      const IDLE_ADDON = 'addon-chip inline-flex items-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container';
+
+      document.querySelectorAll('.addon-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const name = chip.getAttribute('data-addon');
+          const price = Number(chip.getAttribute('data-addon-price'));
+          const active = chip.getAttribute('aria-pressed') !== 'true';
+          chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+          chip.className = active ? ACTIVE_ADDON : IDLE_ADDON;
+          const icon = chip.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.className = active
+              ? 'material-symbols-outlined text-title-lg text-brand-vermilion'
+              : 'material-symbols-outlined text-title-lg text-dark-secondary';
+          }
+          if (active) {
+            activeAddons.set(name, price);
+          } else {
+            activeAddons.delete(name);
+          }
+          updateSummary();
+        });
+      });
+
+      const phoneInput = document.getElementById('phone-input');
+      const phoneError = document.getElementById('phone-error');
+      const confirmationBox = document.getElementById('booking-confirmation');
+      const bookingRefLabel = document.getElementById('booking-ref-label');
+      const waLink = document.getElementById('whatsapp-launch-link');
+
+      if (phoneInput && phoneError) {
+        phoneInput.addEventListener('input', () => {
+          if (phoneInput.value.replace(/\D/g, '').length >= 7) {
+            phoneError.hidden = true;
+          }
+        });
+      }
+
+      document.getElementById('lock-slot-btn').addEventListener('click', () => {
+        const digits = (phoneInput ? phoneInput.value : '').replace(/\D/g, '');
+        if (digits.length < 7) {
+          if (phoneError) phoneError.hidden = false;
+          if (phoneInput) phoneInput.focus();
+          return;
+        }
+        if (phoneError) phoneError.hidden = true;
+
+        const refCode = 'VRN-' + String(Math.floor(1000 + Math.random() * 9000));
+        const occasion = document.getElementById('summary-occasion').textContent;
+        const pack = document.getElementById('summary-pack').textContent;
+        const schedule = document.getElementById('summary-schedule').textContent;
+        const slot = document.getElementById('summary-slot').textContent;
+        const total = document.getElementById('summary-total').textContent;
+        const addons = Array.from(activeAddons.keys());
+        const name = (document.getElementById('name-input').value || '').trim();
+        const venue = (document.getElementById('venue-input').value || '').trim();
+        const notes = (document.getElementById('notes-input').value || '').trim();
+
+        const lines = [
+          'Hi Varnana! I would like to book a shoot (' + refCode + '):',
+          '• Occasion: ' + occasion,
+          '• Package: ' + pack + ' (' + total + ')',
+          '• Schedule: ' + schedule + ' · ' + slot,
+          addons.length ? '• Add-ons: ' + addons.join(', ') : null,
+          name ? '• Name/Brand: ' + name : null,
+          venue ? '• Venue/Handle: ' + venue : null,
+          notes ? '• Notes: ' + notes : null,
+          '• WhatsApp: ' + phoneInput.value.trim(),
+        ].filter(Boolean);
+
+        // Record booking so it surfaces in Admin Studio Live Queue
+        store.addBooking({
+          id: refCode,
+          client: name || 'WhatsApp Inquiry (' + refCode + ')',
+          contact: phoneInput.value.trim() + (venue ? ' · ' + venue : ''),
+          plan: pack + (addons.length ? ' +' + addons.length + ' add-on(s)' : ''),
+          schedule: schedule,
+          total: total,
+          status: 'Pending',
+        });
+
+        const waUrl = 'https://wa.me/' + store.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        if (bookingRefLabel) bookingRefLabel.textContent = 'Slot requested · #' + refCode;
+        if (waLink) waLink.href = waUrl;
+        confirmationBox.hidden = false;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      updateScheduleSummary();
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

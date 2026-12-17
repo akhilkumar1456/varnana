@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varnana Creative Agency — Admin Studio (Private)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="min-h-screen bg-dark-surface text-dark-on-surface flex flex-col">
+
+  <!-- Password Protection Gate (locked by default on page load) -->
+  <section id="admin-gate" class="flex-1 flex items-center justify-center px-gutter-md py-16">
+    <div class="w-full max-w-md rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-lg reveal-ready">
+      <div class="flex flex-col items-start gap-3">
+        <img src="assets/logo.png" alt="Varnana Creative Agency" class="h-9 w-auto object-contain rounded-sm">
+        <div class="inline-flex items-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container px-3 py-1">
+          <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">lock</span>
+          <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Private Admin Route</span>
+        </div>
+        <h1 class="font-headline italic text-headline-lg text-dark-on-surface">
+          Unlock Varnana Studio
+        </h1>
+        <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+          This workspace is hidden from public visitors. Enter your studio passcode to edit plans, upload reels, and monitor bookings.
+        </p>
+      </div>
+
+      <form id="unlock-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-dark-on-surface">Admin passcode</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-dark-on-surface-variant text-title-lg">key</span>
+            <input id="admin-password-input" type="password" autocomplete="current-password" placeholder="Enter studio passcode" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container pl-11 pr-12 py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            <button id="toggle-password-vis" type="button" aria-label="Show passcode" class="absolute right-3 inline-flex h-8 w-8 items-center justify-center rounded-full text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="gate-error" hidden role="alert" class="font-body text-body-md text-dark-error">
+            Incorrect passcode. Please check your Varnana studio credentials.
+          </span>
+        </label>
+
+        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-primary px-6 py-3.5 text-dark-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock_open</span>
+          <span class="font-label text-label-lg">Unlock Admin Studio</span>
+        </button>
+      </form>
+
+      <div class="border-t border-dark-outline-variant pt-4 flex items-center justify-between">
+        <span class="font-body text-body-md text-dark-on-surface-variant">Not an admin?</span>
+        <a href="index.html" class="font-label text-label-lg text-dark-secondary hover:text-dark-on-surface inline-flex items-center gap-1">
+          <span>Return to Varnana</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Studio Workspace (hidden until unlocked) -->
+  <div id="admin-dashboard" hidden class="flex-1 flex flex-col">
+    <!-- Private Admin Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface/95 backdrop-blur-md border-b border-dark-outline-variant">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-gutter-md px-gutter-md py-gutter-md md:px-page-margin">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="flex items-center gap-gutter-sm">
+            <img src="assets/logo.png" alt="Varnana Creative Agency" class="h-9 w-auto object-contain rounded-sm">
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-3 py-1 font-label text-label-sm uppercase tracking-wider text-dark-secondary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin Studio · Hidden</span>
+          </span>
+        </div>
+
+        <nav aria-label="Admin sections" class="hidden md:flex items-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-3 py-1.5">
+          <a href="#section-monitor" class="rounded-full bg-dark-surface-container-high px-4 py-1.5 font-label text-label-lg text-dark-on-surface">Monitor</a>
+          <a href="#section-plans" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">Plans</a>
+          <a href="#section-reels" class="rounded-full px-4 py-1.5 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">Reels</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2 text-dark-on-surface transition-colors hover:bg-dark-surface-container">
+            <span class="font-label text-label-lg">Live Site</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+          <button id="lock-studio-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-dark-inverse-surface px-5 py-2.5 text-dark-inverse-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            <span class="font-label text-label-lg">Lock Studio</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 mx-auto w-full max-w-[1200px] px-gutter-md py-10 md:px-page-margin flex flex-col gap-12">
+      <!-- Top Title & Status Banner -->
+      <div class="flex flex-col gap-gutter-md md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Password-Protected Control Room</span>
+          <h1 class="font-display italic text-display-md-mobile md:text-display-md text-dark-on-surface">
+            Varnana Operations
+          </h1>
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Monitor incoming bookings, update shoot &amp; retainer plans, and publish recent reels.
+          </p>
+        </div>
+        <div id="admin-toast" hidden role="status" class="inline-flex items-center gap-2 rounded-full border border-dark-primary bg-dark-surface-container px-4 py-2 text-dark-secondary self-start">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+          <span id="admin-toast-text" class="font-label text-label-lg">Changes saved to Varnana Studio</span>
+        </div>
+      </div>
+
+      <!-- 1. Monitor Everything: KPIs & Bookings Queue -->
+      <section id="section-monitor" class="flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+          <article class="flex flex-col justify-between gap-2 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Queued Bookings</span>
+            <span id="kpi-bookings-count" class="font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">3</span>
+            <span id="kpi-bookings-sub" class="font-body text-body-md text-dark-secondary">2 active in queue</span>
+          </article>
+
+          <article class="flex flex-col justify-between gap-2 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Month Revenue</span>
+            <span class="font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">₹6,42,000</span>
+            <span class="font-body text-body-md text-dark-secondary">+24% vs last month</span>
+          </article>
+
+          <article class="flex flex-col justify-between gap-2 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Avg Reel Delivery</span>
+            <span class="font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">6.4 hrs</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant">98.5% on-time SLA</span>
+          </article>
+
+          <article class="flex flex-col justify-between gap-2 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Published Reels</span>
+            <span id="kpi-reels-count" class="font-display text-display-md-mobile md:text-display-md tabular-nums text-dark-on-surface">4</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant">Live on showcase</span>
+          </article>
+        </div>
+
+        <!-- Bookings Monitor Table -->
+        <div class="rounded-xl border border-dark-outline-variant bg-dark-surface-container-low overflow-hidden">
+          <div class="flex flex-col gap-4 border-b border-dark-outline-variant p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="font-headline italic text-headline-md text-dark-on-surface">Live Shoot &amp; Retainer Queue</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Bookings sent via Book a Shoot appear here automatically alongside ongoing retainers.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter bookings by status">
+              <button type="button" data-status-filter="all" aria-pressed="true" class="booking-filter rounded-full bg-dark-inverse-surface px-3.5 py-1.5 font-label text-label-sm text-dark-inverse-on-surface">All</button>
+              <button type="button" data-status-filter="Pending" aria-pressed="false" class="booking-filter rounded-full border border-dark-outline-variant bg-dark-surface-container px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface">Pending</button>
+              <button type="button" data-status-filter="In Edit" aria-pressed="false" class="booking-filter rounded-full border border-dark-outline-variant bg-dark-surface-container px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface">In Edit</button>
+              <button type="button" data-status-filter="Delivered" aria-pressed="false" class="booking-filter rounded-full border border-dark-outline-variant bg-dark-surface-container px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface">Delivered</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-dark-outline-variant bg-dark-surface-container">
+                  <th class="px-6 py-3.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Client / Shoot</th>
+                  <th class="px-6 py-3.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Plan</th>
+                  <th class="px-6 py-3.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">City &amp; Date</th>
+                  <th class="px-6 py-3.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Total</th>
+                  <th class="px-6 py-3.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Status</th>
+                  <th class="px-6 py-3.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody" class="divide-y divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+          <p id="bookings-empty-state" hidden class="p-8 text-center font-body text-body-md text-dark-on-surface-variant">
+            No bookings match this filter yet.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Change Plans & Pricing -->
+      <section id="section-plans" class="flex flex-col gap-gutter-lg border-t border-dark-outline-variant pt-10">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Pricing Control</span>
+            <h2 class="font-headline italic text-headline-lg text-dark-on-surface">Edit Shoot &amp; Retainer Plans</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start">
+            <button id="reset-plans-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2.5 text-dark-on-surface transition-colors hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restart_alt</span>
+              <span class="font-label text-label-lg">Reset Defaults</span>
+            </button>
+            <button id="save-all-plans-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-dark-primary px-5 py-2.5 text-dark-on-primary transition-colors hover:bg-dark-primary-container hover:text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+              <span class="font-label text-label-lg">Publish Plan Changes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2 lg:grid-cols-3 items-stretch">
+          <article class="flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-lg text-dark-on-surface">Basic Package</span>
+              <span class="font-label text-label-sm rounded-full bg-dark-surface-container px-2.5 py-1 text-dark-on-surface-variant">Shoot</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Price (₹)</span>
+                <input data-plan-key="basic-price" data-default="25000" type="number" value="25000" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Duration</span>
+                <input data-plan-key="basic-duration" data-default="4 hrs" type="text" value="4 hrs" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Deliverables</span>
+              <input data-plan-key="basic-desc" data-default="4 Hours Coverage · 1 Creator · 200+ Edited Photos · Online Gallery" type="text" value="4 Hours Coverage · 1 Creator · 200+ Edited Photos · Online Gallery" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+          </article>
+
+          <article class="flex flex-col justify-between gap-4 rounded-xl border-2 border-dark-primary bg-dark-surface-container p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-lg text-dark-on-surface">Standard Package</span>
+              <span class="font-label text-label-sm rounded-full bg-dark-secondary-container px-2.5 py-1 text-dark-on-secondary-container">Popular</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Price (₹)</span>
+                <input data-plan-key="standard-price" data-default="45000" type="number" value="45000" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Duration</span>
+                <input data-plan-key="standard-duration" data-default="8 hrs" type="text" value="8 hrs" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Deliverables</span>
+              <input data-plan-key="standard-desc" data-default="8 Hours · 1 Creator + 1 Assistant · 500+ Edited Photos + Online Gallery · Cinematic Highlight Video (3–5 Min)" type="text" value="8 Hours · 1 Creator + 1 Assistant · 500+ Edited Photos + Online Gallery · Cinematic Highlight Video (3–5 Min)" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container-low px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+          </article>
+
+          <article class="flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-lg text-dark-on-surface">Premium Package</span>
+              <span class="font-label text-label-sm rounded-full bg-dark-surface-container px-2.5 py-1 text-dark-on-surface-variant">Shoot</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Price (₹)</span>
+                <input data-plan-key="premium-price" data-default="75000" type="number" value="75000" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Duration</span>
+                <input data-plan-key="premium-duration" data-default="12 hrs" type="text" value="12 hrs" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Deliverables</span>
+              <input data-plan-key="premium-desc" data-default="12 Hours · 2 Creators + 1 Assistant · 800+ Photos + 5–7 Min Highlight · Full Video · Drone (Opt.) · 12×18 Album" type="text" value="12 Hours · 2 Creators + 1 Assistant · 800+ Photos + 5–7 Min Highlight · Full Video · Drone (Opt.) · 12×18 Album" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+          </article>
+
+          <article class="flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-lg text-dark-on-surface">Ultimate Package</span>
+              <span class="font-label text-label-sm rounded-full bg-dark-surface-container px-2.5 py-1 text-dark-on-surface-variant">Shoot</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Price (₹)</span>
+                <input data-plan-key="ultimate-price" data-default="125000" type="number" value="125000" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Duration</span>
+                <input data-plan-key="ultimate-duration" data-default="Full Day" type="text" value="Full Day" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Deliverables</span>
+              <input data-plan-key="ultimate-desc" data-default="2 Creators + 2 Assistants, unlimited photos, 7–10 min film, drone, album & pre-wedding." type="text" value="2 Creators + 2 Assistants, unlimited photos, 7–10 min film, drone, album & pre-wedding." class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+          </article>
+
+          <article class="flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-lg text-dark-on-surface">Specialty Shoots</span>
+              <span class="font-label text-label-sm rounded-full bg-dark-surface-container px-2.5 py-1 text-dark-on-surface-variant">Specialty</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Corporate (₹)</span>
+                <input data-plan-key="corporate-price" data-default="19999" type="number" value="19999" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Half Day (₹)</span>
+                <input data-plan-key="half-day-price" data-default="14999" type="number" value="14999" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Newborn Photoshoot (₹)</span>
+              <input data-plan-key="newborn-price" data-default="12999" type="number" value="12999" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+          </article>
+
+          <article class="flex flex-col justify-between gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title text-title-lg text-dark-on-surface">Monthly Retainers</span>
+              <span class="font-label text-label-sm rounded-full bg-dark-surface-container px-2.5 py-1 text-dark-on-surface-variant">Retainer</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Starter</span>
+                <input data-plan-key="starter-price" data-default="17500" type="number" value="17500" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Growth</span>
+                <input data-plan-key="growth-price" data-default="22000" type="number" value="22000" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Pro</span>
+                <input data-plan-key="pro-price" data-default="26000" type="number" value="26000" class="plan-input w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+            <p class="font-body text-body-md text-dark-on-surface-variant">Syncs live to Monthly Retainers on Packages &amp; Booking.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Upload Recent Reels & Manage Showcase -->
+      <section id="section-reels" class="flex flex-col gap-gutter-lg border-t border-dark-outline-variant pt-10 pb-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-dark-secondary">Showcase Manager</span>
+            <h2 class="font-headline italic text-headline-lg text-dark-on-surface">Upload Recent Reels</h2>
+          </div>
+          <button id="reset-reels-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-4 py-2.5 text-dark-on-surface transition-colors hover:bg-dark-surface-container self-start">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restart_alt</span>
+            <span class="font-label text-label-lg">Restore Default Reels</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-xl lg:grid-cols-12 items-start">
+          <!-- Upload New Reel Form -->
+          <form id="upload-reel-form" class="lg:col-span-5 flex flex-col gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-6">
+            <h3 class="font-title text-title-lg text-dark-on-surface">Add Reel to Landing Page</h3>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-dark-on-surface">Reel title</span>
+              <input id="reel-title-input" type="text" required placeholder="Haldi Daylight Cut" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-4 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">Category</span>
+                <select id="reel-cat-input" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+                  <option value="Weddings">Weddings</option>
+                  <option value="Birthdays">Birthdays</option>
+                  <option value="Brands">Brands</option>
+                  <option value="Creators">Creators</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-dark-on-surface">Duration</span>
+                <input id="reel-dur-input" type="text" value="00:32" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2.5 font-mono text-mono-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-dark-on-surface">Delivery &amp; location note</span>
+              <input id="reel-meta-input" type="text" value="Delivered in 5 hours · Film Nagar" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-4 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-dark-on-surface">Reel cover image or video frame</span>
+              <input id="reel-file-input" type="file" accept="image/*,video/*" class="w-full rounded-DEFAULT border border-dark-outline-variant bg-dark-surface-container px-3 py-2 font-body text-body-md text-dark-on-surface-variant file:mr-3 file:rounded-full file:border-0 file:bg-dark-primary file:px-3 file:py-1 file:font-label file:text-label-sm file:text-dark-on-primary">
+            </label>
+
+            <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-inverse-surface px-6 py-3 text-dark-inverse-on-surface transition-colors hover:bg-dark-primary hover:text-dark-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload</span>
+              <span class="font-label text-label-lg">Publish Reel</span>
+            </button>
+          </form>
+
+          <!-- Published Reels List -->
+          <div id="admin-reels-list" class="lg:col-span-7 grid grid-cols-1 gap-gutter-md sm:grid-cols-2 items-stretch"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/store.js"></script>
+  <script>
+    (function () {
+      const store = window.VarnanaStore;
+      const PASSCODE = 'varnana2026';
+
+      const gate = document.getElementById('admin-gate');
+      const dashboard = document.getElementById('admin-dashboard');
+      const lockBtn = document.getElementById('lock-studio-btn');
+      const unlockForm = document.getElementById('unlock-form');
+      const passInput = document.getElementById('admin-password-input');
+      const toggleVis = document.getElementById('toggle-password-vis');
+      const gateError = document.getElementById('gate-error');
+      const toast = document.getElementById('admin-toast');
+      const toastText = document.getElementById('admin-toast-text');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
+      }
+
+      function setUnlockedState(unlocked) {
+        gate.hidden = unlocked;
+        dashboard.hidden = !unlocked;
+        try {
+          if (unlocked) {
+            sessionStorage.setItem(store.STORAGE_KEYS.ADMIN_SESSION, '1');
+          } else {
+            sessionStorage.removeItem(store.STORAGE_KEYS.ADMIN_SESSION);
+          }
+        } catch (e) {}
+      }
+
+      try {
+        if (sessionStorage.getItem(store.STORAGE_KEYS.ADMIN_SESSION) === '1') {
+          setUnlockedState(true);
+        }
+      } catch (e) {}
+
+      if (lockBtn) {
+        lockBtn.addEventListener('click', () => {
+          setUnlockedState(false);
+          passInput.value = '';
+          gateError.hidden = true;
+          passInput.focus();
+        });
+      }
+
+      if (toggleVis) {
+        toggleVis.addEventListener('click', () => {
+          const isPwd = passInput.type === 'password';
+          passInput.type = isPwd ? 'text' : 'password';
+          toggleVis.querySelector('span').textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      if (unlockForm) {
+        unlockForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (passInput.value.trim() === PASSCODE) {
+            gateError.hidden = true;
+            setUnlockedState(true);
+          } else {
+            gateError.hidden = false;
+            passInput.focus();
+          }
+        });
+      }
+
+      // ---- 1. Bookings Queue ----
+      const bookingsTbody = document.getElementById('bookings-tbody');
+      const bookingsEmpty = document.getElementById('bookings-empty-state');
+      const kpiBookingsCount = document.getElementById('kpi-bookings-count');
+      const kpiBookingsSub = document.getElementById('kpi-bookings-sub');
+      let bookings = store.getBookings();
+      let activeStatusFilter = 'all';
+
+      const ACTIVE_FILTER_CLASS = 'booking-filter rounded-full bg-dark-inverse-surface px-3.5 py-1.5 font-label text-label-sm text-dark-inverse-on-surface';
+      const IDLE_FILTER_CLASS = 'booking-filter rounded-full border border-dark-outline-variant bg-dark-surface-container px-3.5 py-1.5 font-label text-label-sm text-dark-on-surface';
+
+      function updateBookingsKPIs() {
+        const total = bookings.length;
+        const activeCount = bookings.filter((b) => b.status !== 'Delivered').length;
+        if (kpiBookingsCount) kpiBookingsCount.textContent = String(total);
+        if (kpiBookingsSub) kpiBookingsSub.textContent = activeCount + ' pending or in edit';
+      }
+
+      function renderBookings() {
+        bookingsTbody.innerHTML = '';
+        let visibleCount = 0;
+
+        bookings.forEach((b, idx) => {
+          const tr = document.createElement('tr');
+          tr.setAttribute('data-booking-status', b.status || 'Pending');
+          const visible = activeStatusFilter === 'all' || b.status === activeStatusFilter;
+          tr.hidden = !visible;
+          if (visible) visibleCount += 1;
+
+          const tdClient = document.createElement('td');
+          tdClient.className = 'px-6 py-4';
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'font-title text-title-lg text-dark-on-surface';
+          titleDiv.textContent = b.client;
+          const contactDiv = document.createElement('div');
+          contactDiv.className = 'font-body text-body-md text-dark-on-surface-variant';
+          contactDiv.textContent = b.contact;
+          tdClient.appendChild(titleDiv);
+          tdClient.appendChild(contactDiv);
+
+          const tdPlan = document.createElement('td');
+          tdPlan.className = 'px-6 py-4 font-body text-body-md text-dark-on-surface';
+          tdPlan.textContent = b.plan;
+
+          const tdSchedule = document.createElement('td');
+          tdSchedule.className = 'px-6 py-4 font-mono text-mono-md tabular-nums text-dark-on-surface-variant';
+          tdSchedule.textContent = b.schedule;
+
+          const tdTotal = document.createElement('td');
+          tdTotal.className = 'px-6 py-4 font-mono text-mono-md tabular-nums text-dark-secondary';
+          tdTotal.textContent = b.total;
+
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'px-6 py-4';
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', 'Status for ' + b.client);
+          select.className = 'booking-status-select rounded-full border border-dark-outline-variant bg-dark-surface-container px-3 py-1.5 font-label text-label-sm text-dark-on-surface focus:border-dark-primary focus:outline-none focus:ring-2 focus:ring-dark-primary';
+          ['Pending', 'In Edit', 'Delivered'].forEach((optVal) => {
+            const opt = document.createElement('option');
+            opt.value = optVal;
+            opt.textContent = optVal;
+            if (b.status === optVal) opt.selected = true;
+            select.appendChild(opt);
+          });
+          select.addEventListener('change', () => {
+            bookings[idx].status = select.value;
+            store.saveBookings(bookings);
+            renderBookings();
+            showToast('Updated "' + b.client + '" to ' + select.value);
+          });
+          tdStatus.appendChild(select);
+
+          const tdAction = document.createElement('td');
+          tdAction.className = 'px-6 py-4 text-right';
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove booking for ' + b.client);
+          delBtn.className = 'inline-flex h-9 w-9 items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-error';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>';
+          delBtn.addEventListener('click', () => {
+            const removed = bookings.splice(idx, 1)[0];
+            store.saveBookings(bookings);
+            renderBookings();
+            showToast('Removed booking "' + removed.client + '"');
+          });
+          tdAction.appendChild(delBtn);
+
+          tr.appendChild(tdClient);
+          tr.appendChild(tdPlan);
+          tr.appendChild(tdSchedule);
+          tr.appendChild(tdTotal);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdAction);
+          bookingsTbody.appendChild(tr);
+        });
+
+        bookingsEmpty.hidden = visibleCount > 0;
+        updateBookingsKPIs();
+      }
+
+      document.querySelectorAll('.booking-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatusFilter = btn.getAttribute('data-status-filter');
+          document.querySelectorAll('.booking-filter').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active ? ACTIVE_FILTER_CLASS : IDLE_FILTER_CLASS;
+          });
+          renderBookings();
+        });
+      });
+
+      renderBookings();
+
+      // ---- 2. Plans & Pricing ----
+      const savedPlans = store.getPlans();
+      document.querySelectorAll('[data-plan-key]').forEach((input) => {
+        const key = input.getAttribute('data-plan-key');
+        if (savedPlans[key] !== undefined && savedPlans[key] !== '') {
+          input.value = savedPlans[key];
+        }
+      });
+
+      document.getElementById('save-all-plans-btn').addEventListener('click', () => {
+        const payload = {};
+        document.querySelectorAll('[data-plan-key]').forEach((input) => {
+          payload[input.getAttribute('data-plan-key')] = input.value.trim();
+        });
+        store.savePlans(payload);
+        showToast('All Shoot & Retainer plans published');
+      });
+
+      document.getElementById('reset-plans-btn').addEventListener('click', () => {
+        document.querySelectorAll('[data-plan-key]').forEach((input) => {
+          const def = input.getAttribute('data-default');
+          if (def !== null) input.value = def;
+        });
+        try { localStorage.removeItem(store.STORAGE_KEYS.PLANS); } catch (e) {}
+        showToast('Plans restored to Varnana defaults');
+      });
+
+      // ---- 3. Showcase Reels Manager ----
+      const reelsList = document.getElementById('admin-reels-list');
+      const kpiReels = document.getElementById('kpi-reels-count');
+      let reels = store.getReels();
+
+      function renderReels() {
+        reelsList.innerHTML = '';
+        reels.forEach((reel, idx) => {
+          const card = document.createElement('article');
+          card.className = 'admin-reel-item flex items-center gap-4 rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-4';
+
+          const img = document.createElement('img');
+          img.src = store.sanitizeImageSrc(reel.img, reel.cat);
+          img.alt = reel.title || 'Varnana reel';
+          img.className = 'h-20 w-14 rounded-lg object-cover shrink-0 bg-dark-surface';
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'flex-1 min-w-0 flex flex-col gap-1';
+
+          const tag = document.createElement('span');
+          tag.className = 'font-label text-label-sm uppercase tracking-wider text-dark-secondary';
+          tag.textContent = (reel.cat || 'Weddings') + ' · ' + (reel.dur || '00:30');
+
+          const h4 = document.createElement('h4');
+          h4.className = 'font-title text-title-lg text-dark-on-surface truncate';
+          h4.textContent = reel.title || 'Varnana Reel';
+
+          const p = document.createElement('p');
+          p.className = 'font-body text-body-md text-dark-on-surface-variant truncate';
+          p.textContent = (reel.views || 'New') + ' · ' + (reel.meta || 'Delivered in 6 hours');
+
+          textWrap.appendChild(tag);
+          textWrap.appendChild(h4);
+          textWrap.appendChild(p);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove ' + (reel.title || 'reel'));
+          delBtn.className = 'remove-reel-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-error';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>';
+          delBtn.addEventListener('click', () => {
+            const removed = reels.splice(idx, 1)[0];
+            store.saveReels(reels);
+            renderReels();
+            showToast('Removed "' + (removed.title || 'reel') + '" from showcase');
+          });
+
+          card.appendChild(img);
+          card.appendChild(textWrap);
+          card.appendChild(delBtn);
+          reelsList.appendChild(card);
+        });
+
+        kpiReels.textContent = String(reels.length);
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 540;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.onerror = () => resolve(null);
+            img.src = reader.result;
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function captureVideoPoster(file) {
+        return new Promise((resolve) => {
+          const url = URL.createObjectURL(file);
+          const video = document.createElement('video');
+          video.muted = true;
+          video.playsInline = true;
+          video.preload = 'metadata';
+
+          const cleanup = () => URL.revokeObjectURL(url);
+
+          video.addEventListener('loadeddata', () => {
+            video.currentTime = Math.min(0.5, video.duration || 0);
+          });
+          video.addEventListener('seeked', () => {
+            try {
+              const maxW = 540;
+              const scale = video.videoWidth > maxW ? maxW / video.videoWidth : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+              canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+              cleanup();
+              resolve(canvas.toDataURL('image/jpeg', 0.82));
+            } catch (e) {
+              cleanup();
+              resolve(null);
+            }
+          });
+          video.addEventListener('error', () => {
+            cleanup();
+            resolve(null);
+          });
+          video.src = url;
+        });
+      }
+
+      document.getElementById('upload-reel-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('reel-title-input').value.trim();
+        const cat = document.getElementById('reel-cat-input').value;
+        const dur = document.getElementById('reel-dur-input').value.trim() || '00:30';
+        const meta = document.getElementById('reel-meta-input').value.trim() || 'Delivered in 6 hours';
+        const fileInput = document.getElementById('reel-file-input');
+        const file = fileInput.files && fileInput.files[0];
+
+        if (!title) return;
+
+        let imgSrc = store.FALLBACK_REEL_IMAGES[cat] || store.FALLBACK_REEL_IMAGES.Weddings;
+        if (file) {
+          if (file.type.startsWith('image/')) {
+            const dataUrl = await compressImageFile(file);
+            if (dataUrl) imgSrc = dataUrl;
+          } else if (file.type.startsWith('video/')) {
+            const posterUrl = await captureVideoPoster(file);
+            if (posterUrl) imgSrc = posterUrl;
+          }
+        }
+
+        reels.unshift({
+          id: 'reel-' + Date.now(),
+          img: imgSrc,
+          alt: title,
+          cat: cat,
+          dur: dur,
+          views: 'New',
+          title: title,
+          meta: meta,
+        });
+
+        const savedOk = store.saveReels(reels);
+        renderReels();
+        document.getElementById('reel-title-input').value = '';
+        fileInput.value = '';
+        showToast(savedOk ? 'Published "' + title + '" to Recent Reels' : 'Published in session (cover too large for browser storage)');
+      });
+
+      document.getElementById('reset-reels-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(store.STORAGE_KEYS.REELS); } catch (e) {}
+        reels = store.getReels();
+        renderReels();
+        showToast('Showcase restored to default reels');
+      });
+
+      renderReels();
+    })();
+  </script>
+</body>
+</html>
